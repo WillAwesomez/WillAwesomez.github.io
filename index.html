@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Zhang | Computer Science and AI, UMBC</title>
+<meta name="description" content="Portfolio of William Zhang, a UMBC Computer Science student (B.S./M.S. in Artificial Intelligence) seeking AI/ML, software engineering and data science internships.">
+<style>
+  :root{
+    --ink:#1b2430; --muted:#5b6675; --line:#e3e7ec; --bg:#ffffff; --soft:#f5f7fa;
+    --accent:#1f5fbf; --accent-dark:#164a96;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .nav .brand{font-weight:700;color:var(--ink)}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+  .nav ul a{color:var(--muted)}
+  .nav ul a:hover{color:var(--accent);text-decoration:none}
+
+  .hero{padding:84px 0 72px;background:linear-gradient(180deg,var(--soft),#fff)}
+  .eyebrow{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+  .hero h1{font-size:clamp(36px,6vw,54px);line-height:1.1;margin:0 0 14px}
+  .hero .role{font-size:21px;color:var(--ink);margin:0 0 8px;font-weight:500}
+  .hero .uni{font-size:18px;color:var(--muted);margin:0 0 20px}
+  .hero .interests{max-width:660px;color:var(--ink);margin:0 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark);text-decoration:none}
+  .btn.ghost{color:var(--accent);background:#fff}
+  .btn.ghost:hover{background:var(--soft);text-decoration:none}
+
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  section h2{font-size:30px;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 30px}
+  p{margin:0 0 14px}
+
+  .about-grid{display:grid;grid-template-columns:2fr 1fr;gap:36px}
+  .facts{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px 22px;align-self:start}
+  .facts h3{margin:0 0 10px;font-size:16px}
+  .facts ul{margin:0;padding-left:18px;color:var(--ink);font-size:15.5px}
+  .facts li{margin-bottom:6px}
+
+  .cards{display:grid;gap:24px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff;box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  .card h3{margin:0 0 4px;font-size:22px}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px;padding:0;list-style:none}
+  .tags li{background:#eaf1fb;color:var(--accent-dark);padding:3px 11px;border-radius:999px;font-size:13.5px;font-weight:600}
+  .card h4{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .card ul.plain{margin:0 0 12px;padding-left:20px}
+  .card ul.plain li{margin-bottom:5px}
+
+  .more{margin-top:34px}
+  .more h3{font-size:19px;margin:0 0 12px}
+  .more ul{margin:0;padding-left:20px}
+  .more li{margin-bottom:8px}
+
+  .timeline{display:grid;gap:22px}
+  .item{display:grid;grid-template-columns:170px 1fr;gap:22px}
+  .item .when{color:var(--muted);font-size:15px}
+  .item h4{margin:0 0 2px;font-size:18px}
+  .item .org{color:var(--muted);margin:0 0 6px;font-size:15.5px}
+  .item p{margin:0}
+  h3.sub{font-size:20px;margin:40px 0 18px}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px;font-size:15.5px}
+  .skills div strong{display:block;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .link-card{border:1px solid var(--line);border-radius:12px;padding:20px;display:block;color:var(--ink);background:#fff}
+  .link-card:hover{border-color:var(--accent);text-decoration:none}
+  .link-card strong{display:block;font-size:18px;color:var(--accent)}
+  .link-card span{color:var(--muted);font-size:15px}
+
+  .contact-box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .contact-box p:last-child{margin-bottom:0}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14.5px}
+
+  @media (max-width:760px){
+    .nav ul{display:none}
+    .about-grid{grid-template-columns:1fr}
+    .item{grid-template-columns:1fr;gap:4px}
+    .skills{grid-template-columns:1fr}
+    .hero{padding:56px 0 48px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">William Zhang</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#links">GitHub &amp; LinkedIn</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 2. Introduction -->
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h1>William Zhang</h1>
+    <p class="role">Computer Science (Artificial Intelligence track)</p>
+    <p class="uni">University of Maryland, Baltimore County (UMBC) &middot; Accelerated B.S./M.S. program</p>
+    <p class="interests">I am interested in AI and machine learning, AI agents and large language models, and building software and data systems that people use. I am looking for internships in AI/ML, software engineering, or data science.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="#resume">Education &amp; experience</a>
+      <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+  </div>
+</div>
+
+<!-- 3. About -->
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lead">Academic background, technical interests, and what I am looking for.</p>
+    <div class="about-grid">
+      <div>
+        <p>I am in UMBC's accelerated B.S./M.S. program. I am finishing a B.S. in Computer Science on the Artificial Intelligence track, with a minor in Entrepreneurship, and I started the M.S. in Artificial Intelligence in August 2026. My GPA is 4.0, and I received the Phi Theta Kappa Scholarship Award in 2025 and 2026.</p>
+        <p>My coursework and projects cover machine learning in PyTorch, predictive modeling in R, search and constraint-satisfaction agents, and systems work in C, C++ and x86-64 assembly. I also build full-stack applications, most recently an Agile, stakeholder-driven web application on Python and MySQL, and an AI-based travel planning agent with a team.</p>
+        <p>I am looking for internships in AI/ML, software engineering, or data science. I want to work on applied AI such as LLM-based agents, NLP and predictive models, and on the software and data pipelines that make them usable. Teaching Computer Science I as a teaching assistant and tutoring Python and math have taught me to explain technical work clearly, which I try to bring to team projects.</p>
+      </div>
+      <aside class="facts" aria-label="Quick facts">
+        <h3>Quick facts</h3>
+        <ul>
+          <li>B.S. Computer Science, AI track (Aug 2025 – Dec 2027)</li>
+          <li>M.S. Artificial Intelligence (Aug 2026 – Dec 2028)</li>
+          <li>GPA 4.0; President's List 2026</li>
+          <li>Teaching Assistant, Computer Science I</li>
+          <li>Main languages: Python, C++, Java, JavaScript, R</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Featured projects -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+    <p class="lead">Two team projects, described for readers outside my classes.</p>
+
+    <div class="cards">
+
+      <article class="card" id="project-planning-agent">
+        <h3>Forward Deployment Engineer Planning Agent</h3>
+        <p class="meta">Team project &middot; AI travel planning website &middot; My role: Developer</p>
+        <p>A website that plans trips for a traveler using AI. The system is built around an AI agent that takes a traveler's request and produces a travel plan. Our team of developers split the system into parts, and I owned specific pieces of the working code.</p>
+        <ul class="tags" aria-label="Tools and languages">
+          <li>Python</li><li>AI agents</li><li>Automated testing</li><li>Git &amp; GitHub</li>
+        </ul>
+        <h4>What the work involved</h4>
+        <ul class="plain">
+          <li>Wrote and completed functions in <code>agent.py</code>, the module that drives the AI agent.</li>
+          <li>Wrote and completed functions in <code>planning.py</code>, the module that builds the travel plan.</li>
+          <li>Tested the code, including the functions I wrote.</li>
+        </ul>
+        <p><a href="https://github.com/WillAwesomez?tab=repositories">View the repository on GitHub &rarr;</a></p>
+      </article>
+
+      <article class="card" id="project-essentials-hub">
+        <h3>UMBC Essentials Hub</h3>
+        <p class="meta">Full-stack web application &middot; Agile team project with university stakeholders &middot; My roles: Jira Scrum master, designer, developer, tester, presenter</p>
+        <p>A web application built end to end for university stakeholders. It collects data, stores it in a database, and turns it into reports and a visual dashboard. We used Agile methods from gathering the stakeholders' requirements through deployment.</p>
+        <ul class="tags" aria-label="Tools and languages">
+          <li>Python</li><li>MySQL</li><li>Jira</li><li>UML</li><li>Agile</li><li>Netlify</li>
+        </ul>
+        <h4>What the work involved</h4>
+        <ul class="plain">
+          <li>Ran the team's Jira board and sprint process as Scrum master.</li>
+          <li>Turned stakeholder requirements into use cases and a software design document with UML diagrams.</li>
+          <li>Built the data collection, data storage, reporting, and interactive dashboard features.</li>
+          <li>Ran user acceptance testing and presented the finished application.</li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://deploy-preview-42--retriever-essentials-hub.netlify.app/landing-page/landing-page.html" target="_blank" rel="noopener">Open live site</a>
+          <a class="btn ghost" href="https://github.com/WillAwesomez?tab=repositories" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="more">
+      <h3>Other technical work</h3>
+      <ul>
+        <li><strong>Neural network classification (Python, PyTorch):</strong> built and compared logistic regression and one- and two-hidden-layer networks on MNIST digits, with checkpointing and separate train, validation and test sets.</li>
+        <li><strong>Predictive modeling (R):</strong> logistic regression and Naive Bayes classifiers evaluated with confusion matrices, ROC curves and AUC, including class-imbalance sampling.</li>
+        <li><strong>Custom Linux shell (C):</strong> a shell that parses commands, validates syntax, creates child processes and returns their output.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Resume -->
+<section id="resume">
+  <div class="wrap">
+    <h2>Resume</h2>
+    <p class="lead">A summary of my education and experience.</p>
+
+    <h3 class="sub" style="margin-top:0">Education</h3>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Aug 2026 – Dec 2028</div>
+        <div>
+          <h4>M.S. in Artificial Intelligence</h4>
+          <p class="org">University of Maryland, Baltimore County (UMBC)</p>
+          <p>Graduate coursework includes Artificial Intelligence, Machine Learning and Neural Networks, with Natural Language Processing and AI master's thesis research planned.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Aug 2025 – Dec 2027</div>
+        <div>
+          <h4>B.S. in Computer Science, Artificial Intelligence track</h4>
+          <p class="org">University of Maryland, Baltimore County (UMBC) &middot; Accelerated B.S./M.S. program &middot; Minor: Entrepreneurship</p>
+          <p>GPA 4.0. President's List 2026; Dean's List 2023, 2024 and 2025. Phi Theta Kappa Scholarship Award 2025 and 2026.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Experience</h3>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Sept 2025 – May 2026</div>
+        <div>
+          <h4>Teaching Assistant, Computer Science I</h4>
+          <p class="org">University of Maryland, Baltimore County</p>
+          <p>Gave one-on-one help, led discussion sessions, maintained the online course portals, and worked with the professor on homework assignments and exams.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Sept 2023 – May 2024</div>
+        <div>
+          <h4>Math and Python Tutor</h4>
+          <p class="org">Howard County Public Schools</p>
+          <p>Taught math and Python to middle school students in an enrichment program, and created the introductory Python lessons.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Technical skills</h3>
+    <div class="skills">
+      <div><strong>Programming</strong>Python, C, C++, Java, R, Haskell, x86-64 Assembly, Shell scripting</div>
+      <div><strong>Web &amp; cloud</strong>JavaScript, React, REST APIs, JSON, AWS, Git, GitHub, CI/CD</div>
+      <div><strong>Data &amp; ML</strong>PyTorch, Pandas, regression, classification, model evaluation, data visualization</div>
+      <div><strong>AI</strong>LLMs, NLP, AI agents, MCP</div>
+      <div><strong>Databases</strong>SQL, MySQL, SQLite, MongoDB, SQLAlchemy</div>
+      <div><strong>Tools &amp; methods</strong>Linux, VS Code, IntelliJ IDEA, UML, Agile, SDLC, Jira, unit and regression testing</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. GitHub and LinkedIn -->
+<section id="links">
+  <div class="wrap">
+    <h2>GitHub &amp; LinkedIn</h2>
+    <p class="lead">Where to find my code and my professional profile.</p>
+    <div class="links">
+      <a class="link-card" href="https://github.com/WillAwesomez?tab=repositories" target="_blank" rel="noopener">
+        <strong>GitHub</strong><span>Repositories for my featured projects</span>
+      </a>
+      <a class="link-card" href="https://www.linkedin.com/in/william-zhang-84143942a/" target="_blank" rel="noopener">
+        <strong>LinkedIn</strong><span>Education, experience and connections</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Contact -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lead">The best way to reach me is by email.</p>
+    <div class="contact-box">
+      <p><strong>Email:</strong> <a href="mailto:w0zhan04@gmail.com">w0zhan04@gmail.com</a></p>
+      <p>I am happy to talk about internships in AI/ML, software engineering or data science, and about the projects above. You can also send me a message on <a href="https://www.linkedin.com/in/william-zhang-84143942a/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 William Zhang &middot; University of Maryland, Baltimore County</div>
+</footer>
+
+</body>
+</html>
